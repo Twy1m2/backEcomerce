@@ -154,9 +154,12 @@ async function login({ email, senha }, ip = "") {
 	}
 	falhasLogin.delete(chave)
 
-	if (usuario.tipo === "admin") {
-		return enviarCodigo(usuario)
-	}
+	// 2FA DESATIVADO TEMPORARIAMENTE (envio do código por e-mail ainda não funciona).
+	// Por enquanto o admin recebe o token direto, igual ao usuário comum.
+	// Para reativar, é só descomentar o bloco abaixo.
+	// if (usuario.tipo === "admin") {
+	// 	return enviarCodigo(usuario)
+	// }
 	return respostaDeLogin(usuario)
 }
 
