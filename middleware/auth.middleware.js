@@ -1,16 +1,4 @@
-const { verificarToken: verificarJwt } = require("../services/auth.service")
-
-// Token de admin só vale se passou pelo código do e-mail (marca "doisFatores").
-// Isso derruba tokens de admin antigos, emitidos antes da verificação em duas etapas.
-function verificarToken(token) {
-	const dados = verificarJwt(token)
-	if (dados.tipo === "admin" && !dados.doisFatores) {
-		const erro = new Error("token de admin sem verificação em duas etapas")
-		erro.name = "SemDoisFatores"
-		throw erro
-	}
-	return dados
-}
+const { verificarToken } = require("../services/auth.service")
 
 // Confere se o usuário está logado.
 // Espera o header: Authorization: Bearer <token>
@@ -29,7 +17,7 @@ function autenticar(req, res, next) {
 		req.usuario = { codUsuario: dados.codUsuario, tipo: dados.tipo }
 		next()
 	} catch (err) {
-		if (err.name === "TokenExpiredError" || err.name === "SemDoisFatores") {
+		if (err.name === "TokenExpiredError") {
 			return res.status(401).json({ message: "Sessão expirada, faça login novamente" })
 		}
 		return res.status(401).json({ message: "Token inválido" })
