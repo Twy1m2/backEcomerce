@@ -3,7 +3,8 @@
     "start": "node index.js",
     "dev": "node --watch index.js",
     "sync": "node sync.js",
-    "seed": "node seed.js"
+    "seed": "node seed.js",
+    "test": "jest"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -13,5 +14,8 @@
     "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.24.2",
     "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
   }
 }
